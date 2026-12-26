@@ -1,0 +1,23 @@
+# Vídeos de referência são pesados e têm direitos autorais — fora do Git.
+# Deixe em data/raw/ apenas links (.txt) ou arquivos pequenos de exemplo.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*.txt
+!data/raw/*.md
+
+# Frames extraídos e métricas geradas (regeneráveis pelos scripts)
+data/metrics/frames/
+*.mp4
+*.mov
+*.mkv
+*.webm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema/editor
+.DS_Store
+.idea/
+.vscode/
