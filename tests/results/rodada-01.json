@@ -1,0 +1,41 @@
+{
+    "data": null,
+    "descricao": "Um JSON por rodada: para cada caso de tests/cases.json, as m\u00e9tricas da imagem gerada (mesma escala de data/metrics/) e notas de avalia\u00e7\u00e3o. Imagens em tests/images/rodada-01/.",
+    "ferramenta": null,
+    "resultados": [
+        {
+            "caso": "retrato-rembrandt",
+            "imagem": "tests/images/rodada-01/retrato-rembrandt.png",
+            "metricas": {
+                "luminancia_media": null,
+                "matiz_dominante_graus": null,
+                "saturacao_media": null
+            },
+            "nota": null,
+            "notas": ""
+        },
+        {
+            "caso": "neon-noite-urbana",
+            "imagem": "tests/images/rodada-01/neon-noite-urbana.png",
+            "metricas": {
+                "luminancia_media": null,
+                "matiz_dominante_graus": null,
+                "saturacao_media": null
+            },
+            "nota": null,
+            "notas": ""
+        },
+        {
+            "caso": "golden-hour-campo",
+            "imagem": "tests/images/rodada-01/golden-hour-campo.png",
+            "metricas": {
+                "luminancia_media": null,
+                "matiz_dominante_graus": null,
+                "saturacao_media": null
+            },
+            "nota": null,
+            "notas": ""
+        }
+    ],
+    "rodada": "rodada-01"
+}

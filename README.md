@@ -93,6 +93,12 @@ cinematic-skills/
 │   ├── build_style_md.py     # gera style.md a partir de data/metrics/
 │   ├── build_entrypoints.py  # gera AGENTS.md e GEMINI.md
 │   └── extract_frames.sh     # frames com ffmpeg, para inspeção visual
+├── tests/
+│   ├── cases.json            # casos de teste: prompt, gênero, skills usadas
+│   ├── results/              # um JSON por rodada, com métricas e notas
+│   │   └── rodada-01.json
+│   └── images/               # imagens geradas, separadas por rodada
+│       └── rodada-01/
 └── .gitignore
 ```
 

@@ -1,0 +1,36 @@
+{
+    "casos": [
+        {
+            "genero": "drama",
+            "id": "retrato-rembrandt",
+            "prompt": "Portrait of a woman in a dim room, Rembrandt lighting, single window light source, deep shadows, warm skin tones against cool blue background, 85mm lens, shallow depth of field, cinematic color grading, film grain, photorealistic, 16:9",
+            "skills": [
+                "cinematic-lighting",
+                "color-grading",
+                "prompt-templates"
+            ]
+        },
+        {
+            "genero": "cyberpunk",
+            "id": "neon-noite-urbana",
+            "prompt": "Man standing on a rainy city street at night, neon signs in pink and cyan, reflections on wet asphalt, practical lights, low-key lighting, haze, 35mm lens, anamorphic, neon noir color grade, cinematic still",
+            "skills": [
+                "cinematic-lighting",
+                "color-grading",
+                "camera-movement",
+                "prompt-templates"
+            ]
+        },
+        {
+            "genero": "romance",
+            "id": "golden-hour-campo",
+            "prompt": "Couple in a wheat field at golden hour, low warm sunlight, long shadows, backlit with rim light, lens flare, faded film look, lifted blacks, 50mm lens, nostalgic cinematic photography",
+            "skills": [
+                "cinematic-lighting",
+                "color-grading",
+                "prompt-templates"
+            ]
+        }
+    ],
+    "descricao": "Casos de teste das cinematic skills: cada caso \u00e9 um prompt gerado usando as skills indicadas. Os resultados de cada rodada ficam em tests/results/ e as imagens em tests/images/<rodada>/."
+}
