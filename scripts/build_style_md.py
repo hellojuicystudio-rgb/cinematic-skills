@@ -24,6 +24,7 @@ COLUMNS = [
     ("Contraste (σ)", ("luminance", "contrast_std"), 3),
     ("Sombras %", ("luminance", "shadow_pct"), 1),
     ("Realces %", ("luminance", "highlight_pct"), 1),
+    ("Colorfulness (H-S)", ("color", "colorfulness_hs"), 1),
     ("Saturação", ("color", "saturation"), 3),
     ("Temp. (R−B)", ("color", "warmth_r_minus_b"), 3),
     ("Teal/laranja", ("color", "teal_orange_score"), 1),

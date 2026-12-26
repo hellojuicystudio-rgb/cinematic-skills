@@ -7,7 +7,9 @@ excluir overlays de interface quando o vídeo é uma captura de tela) e calcula:
 - luminância (Rec. 709, escala 0 a 1): média, contraste (desvio-padrão),
   % de sombras (< 0,15) e % de realces (> 0,85)
 - temperatura: média de R − B (escala −1 a 1; positivo = quente)
-- saturação média (HSV, 0 a 1)
+- colorfulness de Hasler-Süsstrunk (métrica principal de cor): dispersão e
+  média dos canais oponentes rg = R−G e yb = ½(R+G)−B, em escala 0–255
+- saturação média (HSV, 0 a 1), mantida para comparação com JSON antigos
 - score teal/laranja: % de pixels em matiz de teal ou de laranja saturado
 - movimento: magnitude média do fluxo óptico entre frames amostrados (px/frame,
   na resolução original do vídeo)
@@ -49,6 +51,32 @@ def crop_frame(frame: np.ndarray, crop: tuple[float, float, float, float]) -> np
     return frame[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
 
 
+def colorfulness_hs(rgb: np.ndarray) -> float:
+    """Colorfulness de Hasler & Süsstrunk (2003), escrita do zero.
+
+    A partir da descrição matemática pública do método: decompõe a imagem
+    nos canais oponentes rg = R − G e yb = ½(R + G) − B e combina a
+    dispersão (desvio-padrão) e a média de cada canal:
+
+        C = √(σ_rg² + σ_yb²) + 0,3 · √(μ_rg² + μ_yb²)
+
+    Diferente da saturação média HSV — que mede, pixel a pixel, o quanto a
+    cor se afasta do cinza — a colorfulness também enxerga a variedade de
+    cores da cena: uma imagem com muitas cores distintas pontua mais que
+    uma monocromática igualmente saturada.
+
+    `rgb` em float 0–1; o retorno é multiplicado por 255 para ficar na
+    escala clássica do artigo (cinza ≈ 0; imagens naturais coloridas
+    costumam ficar entre ~15 e ~80).
+    """
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    rg = r - g
+    yb = 0.5 * (r + g) - b
+    dispersao = np.hypot(rg.std(), yb.std())
+    media = np.hypot(rg.mean(), yb.mean())
+    return float((dispersao + 0.3 * media) * 255.0)
+
+
 def frame_stats(bgr: np.ndarray) -> dict:
     rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
@@ -61,6 +89,7 @@ def frame_stats(bgr: np.ndarray) -> dict:
         "lum": float(lum.mean()),
         "contrast": float(lum.std()),
         "sat": float(s.mean()),
+        "colorfulness": colorfulness_hs(rgb),
         "warmth": float((rgb[..., 0] - rgb[..., 2]).mean()),
         "shadow": float((lum < 0.15).mean() * 100),
         "highlight": float((lum > 0.85).mean() * 100),
@@ -118,6 +147,7 @@ def analyze(video_path: Path, sample_fps: float, crop: tuple) -> dict:
             "highlight_pct": round(mean("highlight"), 2),
         },
         "color": {
+            "colorfulness_hs": round(mean("colorfulness"), 2),
             "saturation": round(mean("sat"), 4),
             "warmth_r_minus_b": round(mean("warmth"), 4),
             "teal_orange_score": round(mean("teal_orange"), 2),

@@ -1,41 +1,148 @@
 {
-    "data": null,
-    "descricao": "Um JSON por rodada: para cada caso de tests/cases.json, as m\u00e9tricas da imagem gerada (mesma escala de data/metrics/) e notas de avalia\u00e7\u00e3o. Imagens em tests/images/rodada-01/.",
-    "ferramenta": null,
-    "resultados": [
+  "rodada": "rodada-01",
+  "data": "2026-12-26",
+  "casos_no_arquivo": 20,
+  "casos_avaliados": 5,
+  "observacao": "5 de 20 casos gerados. Notas só por métricas (distância às faixas dos vídeos); nota humana pendente. Medição no quadro inteiro, faixas vindas de vídeos recortados.",
+  "nota_media_metricas": 8.6,
+  "itens": [
+    {
+      "caso": "interior-luz-pratica-01",
+      "genero": "interior com luz prática",
+      "arquivo_origem": "1000015634.jpg",
+      "imagem": "tests/images/rodada-01/interior-luz-pratica-01.jpg",
+      "metricas": {
+        "luminancia_media": 0.1101,
+        "contraste_sigma": 0.1193,
+        "sombras_pct": 76.98,
+        "realces_pct": 0.4473,
+        "saturacao": 0.5706,
+        "temp_r_menos_b": 0.0931,
+        "teal_laranja": 66.7732
+      },
+      "fora_da_faixa": [
         {
-            "caso": "retrato-rembrandt",
-            "imagem": "tests/images/rodada-01/retrato-rembrandt.png",
-            "metricas": {
-                "luminancia_media": null,
-                "matiz_dominante_graus": null,
-                "saturacao_media": null
-            },
-            "nota": null,
-            "notas": ""
+          "metrica": "luminancia_media",
+          "valor": 0.11,
+          "faixa": [
+            0.125,
+            0.568
+          ],
+          "lado": "abaixo"
         },
         {
-            "caso": "neon-noite-urbana",
-            "imagem": "tests/images/rodada-01/neon-noite-urbana.png",
-            "metricas": {
-                "luminancia_media": null,
-                "matiz_dominante_graus": null,
-                "saturacao_media": null
-            },
-            "nota": null,
-            "notas": ""
-        },
-        {
-            "caso": "golden-hour-campo",
-            "imagem": "tests/images/rodada-01/golden-hour-campo.png",
-            "metricas": {
-                "luminancia_media": null,
-                "matiz_dominante_graus": null,
-                "saturacao_media": null
-            },
-            "nota": null,
-            "notas": ""
+          "metrica": "sombras_pct",
+          "valor": 76.98,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "acima"
         }
-    ],
-    "rodada": "rodada-01"
+      ],
+      "nota_aderencia_metricas": 7.1,
+      "nota_humana": null
+    },
+    {
+      "caso": "noite-urbana-01",
+      "genero": "noite urbana",
+      "arquivo_origem": "1000015632.jpg",
+      "imagem": "tests/images/rodada-01/noite-urbana-01.jpg",
+      "metricas": {
+        "luminancia_media": 0.1269,
+        "contraste_sigma": 0.1441,
+        "sombras_pct": 75.9895,
+        "realces_pct": 0.8693,
+        "saturacao": 0.3007,
+        "temp_r_menos_b": -0.0051,
+        "teal_laranja": 16.8864
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "sombras_pct",
+          "valor": 75.99,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "acima"
+        }
+      ],
+      "nota_aderencia_metricas": 8.6,
+      "nota_humana": null
+    },
+    {
+      "caso": "paisagem-01",
+      "genero": "paisagem",
+      "arquivo_origem": "1000015633.jpg",
+      "imagem": "tests/images/rodada-01/paisagem-01.jpg",
+      "metricas": {
+        "luminancia_media": 0.356,
+        "contraste_sigma": 0.21,
+        "sombras_pct": 16.7361,
+        "realces_pct": 1.7471,
+        "saturacao": 0.2816,
+        "temp_r_menos_b": -0.0102,
+        "teal_laranja": 7.4989
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "produto-01",
+      "genero": "produto",
+      "arquivo_origem": "1000015631.jpg",
+      "imagem": "tests/images/rodada-01/produto-01.jpg",
+      "metricas": {
+        "luminancia_media": 0.6286,
+        "contraste_sigma": 0.163,
+        "sombras_pct": 0.3005,
+        "realces_pct": 8.2967,
+        "saturacao": 0.1761,
+        "temp_r_menos_b": 0.1011,
+        "teal_laranja": 24.249
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "luminancia_media",
+          "valor": 0.629,
+          "faixa": [
+            0.125,
+            0.568
+          ],
+          "lado": "acima"
+        },
+        {
+          "metrica": "sombras_pct",
+          "valor": 0.3,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "abaixo"
+        }
+      ],
+      "nota_aderencia_metricas": 7.1,
+      "nota_humana": null
+    },
+    {
+      "caso": "retrato-dramatico-01",
+      "genero": "retrato dramático",
+      "arquivo_origem": "1000015630.jpg",
+      "imagem": "tests/images/rodada-01/retrato-dramatico-01.jpg",
+      "metricas": {
+        "luminancia_media": 0.2876,
+        "contraste_sigma": 0.2345,
+        "sombras_pct": 39.1054,
+        "realces_pct": 2.2973,
+        "saturacao": 0.3278,
+        "temp_r_menos_b": 0.0765,
+        "teal_laranja": 43.8559
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    }
+  ]
 }

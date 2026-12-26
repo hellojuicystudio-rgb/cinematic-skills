@@ -1,0 +1,115 @@
+{
+  "rodada": "rodada-03",
+  "data": "2026-12-26",
+  "casos_no_arquivo": 20,
+  "casos_avaliados": 5,
+  "observacao": "Terceiro lote de 5 imagens. O caso retrato-dramatico-03 foi atribuído por aproximação (homem de meia-idade, parede interior): o prompt pede faroleiro com feixe de porta, a imagem não mostra isso. Confirmar com o usuário. Notas só por métricas; nota humana pendente.",
+  "nota_media_metricas": 9.7,
+  "itens": [
+    {
+      "caso": "interior-luz-pratica-03",
+      "genero": "interior com luz prática",
+      "arquivo_origem": "1000015640.jpg",
+      "descricao": "cozinheira na mesa sob lâmpada pendente",
+      "imagem": "tests/images/rodada-03/interior-luz-pratica-03.jpg",
+      "metricas": {
+        "luminancia_media": 0.2058,
+        "contraste_sigma": 0.1618,
+        "sombras_pct": 49.8843,
+        "realces_pct": 0.3058,
+        "saturacao": 0.4697,
+        "temp_r_menos_b": 0.1016,
+        "teal_laranja": 66.7497
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "noite-urbana-03",
+      "genero": "noite urbana",
+      "arquivo_origem": "1000015642.jpg",
+      "descricao": "lavanderia 24h vista da calçada à noite",
+      "imagem": "tests/images/rodada-03/noite-urbana-03.jpg",
+      "metricas": {
+        "luminancia_media": 0.2547,
+        "contraste_sigma": 0.2151,
+        "sombras_pct": 39.0729,
+        "realces_pct": 0.6864,
+        "saturacao": 0.4309,
+        "temp_r_menos_b": 0.0686,
+        "teal_laranja": 53.3071
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "paisagem-03",
+      "genero": "paisagem",
+      "arquivo_origem": "1000015641.jpg",
+      "descricao": "estrada no deserto com paredões de arenito",
+      "imagem": "tests/images/rodada-03/paisagem-03.jpg",
+      "metricas": {
+        "luminancia_media": 0.5185,
+        "contraste_sigma": 0.235,
+        "sombras_pct": 4.0632,
+        "realces_pct": 8.3769,
+        "saturacao": 0.353,
+        "temp_r_menos_b": 0.1537,
+        "teal_laranja": 61.2537
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "sombras_pct",
+          "valor": 4.063,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "abaixo"
+        }
+      ],
+      "nota_aderencia_metricas": 8.6,
+      "nota_humana": null
+    },
+    {
+      "caso": "produto-03",
+      "genero": "produto",
+      "arquivo_origem": "1000015643.jpg",
+      "descricao": "frasco verde sobre madeira com luz de janela",
+      "imagem": "tests/images/rodada-03/produto-03.jpg",
+      "metricas": {
+        "luminancia_media": 0.2565,
+        "contraste_sigma": 0.1738,
+        "sombras_pct": 33.6618,
+        "realces_pct": 0.6776,
+        "saturacao": 0.5105,
+        "temp_r_menos_b": 0.1422,
+        "teal_laranja": 85.7375
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "retrato-dramatico-03",
+      "genero": "retrato dramático",
+      "arquivo_origem": "1000015644.jpg",
+      "descricao": "homem de meia-idade contra parede de tijolo (mapeamento incerto: ver observação)",
+      "imagem": "tests/images/rodada-03/retrato-dramatico-03.jpg",
+      "metricas": {
+        "luminancia_media": 0.1493,
+        "contraste_sigma": 0.1303,
+        "sombras_pct": 64.799,
+        "realces_pct": 0.1275,
+        "saturacao": 0.3085,
+        "temp_r_menos_b": 0.0113,
+        "teal_laranja": 18.6087
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    }
+  ]
+}

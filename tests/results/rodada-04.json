@@ -1,0 +1,162 @@
+{
+  "rodada": "rodada-04",
+  "data": "2026-12-26",
+  "casos_no_arquivo": 20,
+  "casos_avaliados": 5,
+  "observacao": "Quarto lote de 5 imagens. Mapeamento por cena. Notas só por métricas; nota humana pendente. Medição no quadro inteiro; faixas vindas de vídeos recortados.",
+  "nota_media_metricas": 8.3,
+  "itens": [
+    {
+      "caso": "interior-luz-pratica-04",
+      "genero": "interior com luz prática",
+      "arquivo_origem": "1000015645.jpg",
+      "descricao": "pianista ao piano vertical sob abajur",
+      "imagem": "tests/images/rodada-04/interior-luz-pratica-04.jpg",
+      "metricas": {
+        "luminancia_media": 0.2486,
+        "contraste_sigma": 0.1934,
+        "sombras_pct": 41.0674,
+        "realces_pct": 0.338,
+        "saturacao": 0.5879,
+        "temp_r_menos_b": 0.1585,
+        "teal_laranja": 84.7499
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "noite-urbana-04",
+      "genero": "noite urbana",
+      "arquivo_origem": "1000015647.jpg",
+      "descricao": "mulher na calçada sob poste de luz amarela, cinema fechado ao lado",
+      "imagem": "tests/images/rodada-04/noite-urbana-04.jpg",
+      "metricas": {
+        "luminancia_media": 0.129,
+        "contraste_sigma": 0.1299,
+        "sombras_pct": 71.7246,
+        "realces_pct": 0.258,
+        "saturacao": 0.4294,
+        "temp_r_menos_b": 0.0559,
+        "teal_laranja": 43.0525
+      },
+      "fora_da_faixa": [],
+      "nota_aderencia_metricas": 10.0,
+      "nota_humana": null
+    },
+    {
+      "caso": "paisagem-04",
+      "genero": "paisagem",
+      "arquivo_origem": "1000015646.jpg",
+      "descricao": "lago ao anoitecer com cabana iluminada na margem",
+      "imagem": "tests/images/rodada-04/paisagem-04.jpg",
+      "metricas": {
+        "luminancia_media": 0.2287,
+        "contraste_sigma": 0.1952,
+        "sombras_pct": 55.5648,
+        "realces_pct": 0.0002,
+        "saturacao": 0.4593,
+        "temp_r_menos_b": -0.1174,
+        "teal_laranja": 22.8905
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "temp_r_menos_b",
+          "valor": -0.117,
+          "faixa": [
+            -0.044,
+            0.469
+          ],
+          "lado": "abaixo"
+        }
+      ],
+      "nota_aderencia_metricas": 8.6,
+      "nota_humana": null
+    },
+    {
+      "caso": "produto-04",
+      "genero": "produto",
+      "arquivo_origem": "1000015648.jpg",
+      "descricao": "laranja sanguínea e faca sobre prato claro, vista de cima",
+      "imagem": "tests/images/rodada-04/produto-04.jpg",
+      "metricas": {
+        "luminancia_media": 0.7053,
+        "contraste_sigma": 0.1583,
+        "sombras_pct": 0.5244,
+        "realces_pct": 9.1079,
+        "saturacao": 0.1494,
+        "temp_r_menos_b": 0.1003,
+        "teal_laranja": 10.4185
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "luminancia_media",
+          "valor": 0.705,
+          "faixa": [
+            0.125,
+            0.568
+          ],
+          "lado": "acima"
+        },
+        {
+          "metrica": "sombras_pct",
+          "valor": 0.524,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "abaixo"
+        },
+        {
+          "metrica": "saturacao",
+          "valor": 0.149,
+          "faixa": [
+            0.156,
+            0.81
+          ],
+          "lado": "abaixo"
+        }
+      ],
+      "nota_aderencia_metricas": 5.7,
+      "nota_humana": null
+    },
+    {
+      "caso": "retrato-dramatico-04",
+      "genero": "retrato dramático",
+      "arquivo_origem": "1000015649.jpg",
+      "descricao": "homem de terno em camarim com lâmpada de bulbo, bastidor escuro ao fundo",
+      "imagem": "tests/images/rodada-04/retrato-dramatico-04.jpg",
+      "metricas": {
+        "luminancia_media": 0.095,
+        "contraste_sigma": 0.1274,
+        "sombras_pct": 83.5376,
+        "realces_pct": 0.3821,
+        "saturacao": 0.5052,
+        "temp_r_menos_b": 0.0458,
+        "teal_laranja": 49.2365
+      },
+      "fora_da_faixa": [
+        {
+          "metrica": "luminancia_media",
+          "valor": 0.095,
+          "faixa": [
+            0.125,
+            0.568
+          ],
+          "lado": "abaixo"
+        },
+        {
+          "metrica": "sombras_pct",
+          "valor": 83.538,
+          "faixa": [
+            8.0,
+            75.7
+          ],
+          "lado": "acima"
+        }
+      ],
+      "nota_aderencia_metricas": 7.1,
+      "nota_humana": null
+    }
+  ]
+}

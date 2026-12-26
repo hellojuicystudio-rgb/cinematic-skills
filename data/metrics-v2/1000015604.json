@@ -1,0 +1,29 @@
+{
+  "video": "1000015604.mp4",
+  "resolution": "1080x2400",
+  "duration_s": 13.64,
+  "sampled_frames": 28,
+  "sample_fps": 2.0,
+  "crop": {
+    "x0": 0.05,
+    "x1": 0.72,
+    "y0": 0.08,
+    "y1": 0.66
+  },
+  "luminance": {
+    "mean": 0.3155,
+    "contrast_std": 0.2476,
+    "shadow_pct": 41.4,
+    "highlight_pct": 9.88
+  },
+  "color": {
+    "colorfulness_hs": 45.71,
+    "saturation": 0.4895,
+    "warmth_r_minus_b": 0.1141,
+    "teal_orange_score": 41.87
+  },
+  "motion": {
+    "mean_px_per_frame": 4.92,
+    "std_px_per_frame": 3.309
+  }
+}
