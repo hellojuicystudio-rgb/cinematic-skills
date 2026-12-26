@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""analyze_video.py — métricas visuais de um vídeo de referência.
+"""analyze_video.py — métricas reais de cor, luz e movimento de um vídeo.
 
-Calcula, amostrando frames ao longo do vídeo:
-- luminância média e percentis (proxy de high-key/low-key e nível de preto)
-- saturação média (HSV) e matiz dominante (paleta)
-- magnitude média do fluxo óptico (quantidade de movimento de câmera/cena)
+Amostra frames ao longo do vídeo, recorta a área útil (região central, para
+excluir overlays de interface quando o vídeo é uma captura de tela) e calcula:
+
+- luminância (Rec. 709, escala 0 a 1): média, contraste (desvio-padrão),
+  % de sombras (< 0,15) e % de realces (> 0,85)
+- temperatura: média de R − B (escala −1 a 1; positivo = quente)
+- saturação média (HSV, 0 a 1)
+- score teal/laranja: % de pixels em matiz de teal ou de laranja saturado
+- movimento: magnitude média do fluxo óptico entre frames amostrados (px/frame,
+  na resolução original do vídeo)
 
 Uso:
     python3 scripts/analyze_video.py data/raw/referencia.mp4
-    python3 scripts/analyze_video.py data/raw/referencia.mp4 --fps 2 -o data/metrics/
+    python3 scripts/analyze_video.py data/raw/referencia.mp4 --fps 2 --crop 0,1,0,1
+    python3 scripts/analyze_video.py data/raw/*.mp4 -o data/metrics/
 
 Requer: opencv-python, numpy  (pip install opencv-python numpy)
 """
@@ -21,101 +28,126 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+# Recorte padrão: x de 5% a 72%, y de 8% a 66% do quadro.
+# Exclui coluna de ícones à direita, barra inferior de legenda e topo.
+DEFAULT_CROP = (0.05, 0.72, 0.08, 0.66)
 
-def analyze(video_path: Path, sample_fps: float) -> dict:
+
+def parse_crop(text: str) -> tuple[float, float, float, float]:
+    try:
+        x0, x1, y0, y1 = (float(v) for v in text.split(","))
+    except ValueError:
+        raise argparse.ArgumentTypeError("use x0,x1,y0,y1 (frações entre 0 e 1)")
+    if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
+        raise argparse.ArgumentTypeError("valores fora do intervalo ou invertidos")
+    return x0, x1, y0, y1
+
+
+def crop_frame(frame: np.ndarray, crop: tuple[float, float, float, float]) -> np.ndarray:
+    h, w = frame.shape[:2]
+    x0, x1, y0, y1 = crop
+    return frame[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+
+
+def frame_stats(bgr: np.ndarray) -> dict:
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
+    lum = 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
+    h = hsv[..., 0] * 2  # OpenCV dá 0–179; converte para graus 0–358
+    s = hsv[..., 1] / 255.0
+    teal = (h >= 170) & (h <= 200) & (s > 0.15)
+    orange = (h >= 10) & (h <= 40) & (s > 0.25)
+    return {
+        "lum": float(lum.mean()),
+        "contrast": float(lum.std()),
+        "sat": float(s.mean()),
+        "warmth": float((rgb[..., 0] - rgb[..., 2]).mean()),
+        "shadow": float((lum < 0.15).mean() * 100),
+        "highlight": float((lum > 0.85).mean() * 100),
+        "teal_orange": float((teal | orange).mean() * 100),
+    }
+
+
+def analyze(video_path: Path, sample_fps: float, crop: tuple) -> dict:
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
         raise SystemExit(f"Erro: não consegui abrir {video_path}")
 
     src_fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     step = max(1, round(src_fps / sample_fps))
 
-    luminance_means, saturations, hues = [], [], []
-    flow_magnitudes = []
+    stats, flows = [], []
     prev_gray = None
-    frame_idx = 0
-    sampled = 0
-
+    idx = 0
     while True:
         ok, frame = cap.read()
         if not ok:
             break
-        if frame_idx % step == 0:
-            small = cv2.resize(frame, (320, 180))
-            gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
-            hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
-
-            luminance_means.append(float(gray.mean()))
-            saturations.append(float(hsv[:, :, 1].mean()))
-            # Matiz dominante: histograma ponderado pela saturação
-            hist = cv2.calcHist([hsv], [0], None, [18], [0, 180]).flatten()
-            hues.append(int(hist.argmax()) * 10)  # graus aprox. (OpenCV: 0-179)
-
+        if idx % step == 0:
+            area = crop_frame(frame, crop)  # sem reescalonar: movimento em px reais da área
+            stats.append(frame_stats(area))
+            gray = cv2.cvtColor(area, cv2.COLOR_BGR2GRAY)
             if prev_gray is not None:
-                flow = cv2.calcOpticalFlowFarneback(
-                    prev_gray, gray, None, 0.5, 3, 15, 3, 5, 1.2, 0
-                )
-                magnitude = np.sqrt(flow[..., 0] ** 2 + flow[..., 1] ** 2)
-                flow_magnitudes.append(float(magnitude.mean()))
+                flow = cv2.calcOpticalFlowFarneback(prev_gray, gray, None, 0.5, 3, 15, 3, 5, 1.2, 0)
+                flows.append(float(np.linalg.norm(flow, axis=2).mean()))
             prev_gray = gray
-            sampled += 1
-        frame_idx += 1
-
+        idx += 1
     cap.release()
-    if sampled == 0:
+
+    if not stats:
         raise SystemExit("Erro: nenhum frame amostrado (vídeo vazio ou corrompido?)")
 
-    lum = np.array(luminance_means)
-    sat = np.array(saturations)
-    flow = np.array(flow_magnitudes) if flow_magnitudes else np.array([0.0])
+    def mean(key: str) -> float:
+        return float(np.mean([s[key] for s in stats]))
 
+    flow = np.array(flows) if flows else np.array([0.0])
     return {
         "video": video_path.name,
         "resolution": f"{width}x{height}",
-        "source_fps": round(src_fps, 2),
-        "duration_s": round(total_frames / src_fps, 2) if src_fps else None,
-        "sampled_frames": sampled,
+        "duration_s": round(total / src_fps, 2),
+        "sampled_frames": len(stats),
         "sample_fps": sample_fps,
+        "crop": {"x0": crop[0], "x1": crop[1], "y0": crop[2], "y1": crop[3]},
         "luminance": {
-            "mean": round(float(lum.mean()), 1),
-            "p10": round(float(np.percentile(lum, 10)), 1),
-            "p50": round(float(np.percentile(lum, 50)), 1),
-            "p90": round(float(np.percentile(lum, 90)), 1),
-            "std": round(float(lum.std()), 1),
+            "mean": round(mean("lum"), 4),
+            "contrast_std": round(mean("contrast"), 4),
+            "shadow_pct": round(mean("shadow"), 2),
+            "highlight_pct": round(mean("highlight"), 2),
         },
-        "saturation": {
-            "mean": round(float(sat.mean()), 1),
-            "p50": round(float(np.percentile(sat, 50)), 1),
-            "p90": round(float(np.percentile(sat, 90)), 1),
+        "color": {
+            "saturation": round(mean("sat"), 4),
+            "warmth_r_minus_b": round(mean("warmth"), 4),
+            "teal_orange_score": round(mean("teal_orange"), 2),
         },
-        "dominant_hue_degrees_mode": int(max(set(hues), key=hues.count)),
-        "optical_flow": {
-            "mean_magnitude": round(float(flow.mean()), 3),
-            "p90_magnitude": round(float(np.percentile(flow, 90)), 3),
+        "motion": {
+            "mean_px_per_frame": round(float(flow.mean()), 3),
+            "std_px_per_frame": round(float(flow.std()), 3),
         },
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("video", type=Path, help="Vídeo de referência (MP4 etc.)")
-    parser.add_argument("--fps", type=float, default=1.0, help="Frames amostrados por segundo (padrão: 1)")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("videos", nargs="+", type=Path, help="Um ou mais vídeos de referência")
+    parser.add_argument("--fps", type=float, default=2.0, help="Frames amostrados por segundo (padrão: 2)")
+    parser.add_argument("--crop", type=parse_crop, default=DEFAULT_CROP,
+                        help="Área útil x0,x1,y0,y1 em frações (padrão: 0.05,0.72,0.08,0.66; use 0,1,0,1 para o quadro inteiro)")
     parser.add_argument("-o", "--out-dir", type=Path, default=Path("data/metrics"),
-                        help="Pasta de saída do JSON (padrão: data/metrics)")
+                        help="Pasta de saída dos JSON (padrão: data/metrics)")
     args = parser.parse_args()
 
-    if not args.video.exists():
-        sys.exit(f"Erro: arquivo não encontrado: {args.video}")
-
-    metrics = analyze(args.video, args.fps)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = args.out_dir / f"{args.video.stem}.json"
-    out_file.write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"OK: métricas de {args.video.name} salvas em {out_file}")
-    print(json.dumps(metrics, indent=2, ensure_ascii=False))
+    for video in args.videos:
+        if not video.exists():
+            print(f"Aviso: arquivo não encontrado, pulando: {video}", file=sys.stderr)
+            continue
+        metrics = analyze(video, args.fps, args.crop)
+        out = args.out_dir / f"{video.stem}.json"
+        out.write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"OK: {video.name} -> {out}")
 
 
 if __name__ == "__main__":
